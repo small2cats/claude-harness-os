@@ -1,0 +1,40 @@
+{
+  "name": "claude-harness-os",
+  "version": "1.0.0",
+  "description": "Zero-dependency cross-platform control-plane harness for Claude Code: 16 mechanically enforced governance hooks, CLI telemetry/efficacy/mutation-proof tools, and profile installer.",
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "author": "Umer Farooq Baig <363835673+small2cats@users.noreply.github.com>",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "claude-harness-init": "./bin/init.mjs",
+    "claude-harness-demo": "./bin/demo.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/lib.test.mjs tests/hooks-admission-context.test.mjs tests/hooks-governance-state.test.mjs tests/hooks-quality-safety.test.mjs tests/tools-and-bins.test.mjs",
+    "demo": "node bin/demo.mjs",
+    "init": "node bin/init.mjs",
+    "check:efficacy": "node tools/check-efficacy.mjs",
+    "check:graduation": "node tools/check-graduation.mjs",
+    "token-report": "node tools/token-report.mjs"
+  },
+  "homepage": "https://github.com/small2cats/claude-harness-os#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/small2cats/claude-harness-os.git"
+  },
+  "bugs": {
+    "url": "https://github.com/small2cats/claude-harness-os/issues"
+  },
+  "dependencies": {},
+  "keywords": [
+    "claude-code",
+    "agent-harness",
+    "claude-harness",
+    "harness-engineering",
+    "hooks",
+    "governance"
+  ]
+}

@@ -1,0 +1,2 @@
+# label<TAB>target-rel<TAB>test-cmd
+disable-guard	sample-guard.mjs	node --test sample-guard.test.mjs

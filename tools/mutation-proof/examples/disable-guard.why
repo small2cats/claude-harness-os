@@ -1,0 +1,1 @@
+Weakens the preflight byte ceiling predicate so oversized reads silently pass unguarded.

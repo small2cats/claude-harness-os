@@ -1,0 +1,2 @@
+* text=auto eol=lf
+tools/mutation-proof/examples/sample-guard.mjs text eol=crlf

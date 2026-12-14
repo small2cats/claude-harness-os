@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="470" viewBox="0 0 920 470" role="img" aria-label="claude-harness-os offline demo output showing all 9 mechanical guard checks passing">
+  <rect x="2" y="2" width="916" height="466" rx="12" fill="#0D1117" stroke="#30363D" stroke-width="2"/>
+  <rect x="2" y="2" width="916" height="40" rx="12" fill="#161B22"/>
+  <rect x="2" y="28" width="916" height="14" fill="#161B22"/>
+  <line x1="2" y1="42" x2="918" y2="42" stroke="#30363D" stroke-width="1"/>
+  <circle cx="24" cy="22" r="6" fill="#FF5F56"/>
+  <circle cx="44" cy="22" r="6" fill="#FFBD2E"/>
+  <circle cx="64" cy="22" r="6" fill="#27C93F"/>
+  <text x="460" y="27" text-anchor="middle" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13">claude-harness-os — offline control-plane demo (Node &gt;=20, zero API keys)</text>
+
+  <text x="26" y="76" fill="#79C0FF" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="600">$ npm run demo</text>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13">
+    <text x="26" y="114"><tspan fill="#3FB950" font-weight="700">[PASS]</tspan><tspan fill="#E6EDF3"> 1. bulk-admission-preflight: </tspan><tspan fill="#8B949E">Denied 25,600-byte Read (/tmp/claude-harness-demo/large-spec.md)</tspan></text>
+    <text x="26" y="146"><tspan fill="#3FB950" font-weight="700">[PASS]</tspan><tspan fill="#E6EDF3"> 2. destructive-git-guard: </tspan><tspan fill="#8B949E">Denied `git reset --hard`, allowed `rg "git reset --hard"`</tspan></text>
+    <text x="26" y="178"><tspan fill="#3FB950" font-weight="700">[PASS]</tspan><tspan fill="#E6EDF3"> 3. context-pressure-guard (C6 + C11): </tspan><tspan fill="#8B949E">C6 silent; closeout emitted with 0/29 banned terms</tspan></text>
+    <text x="26" y="210"><tspan fill="#3FB950" font-weight="700">[PASS]</tspan><tspan fill="#E6EDF3"> 4. midturn-prose-guard: </tspan><tspan fill="#8B949E">Flagged 4 scattered mid-turn narration fragments</tspan></text>
+    <text x="26" y="242"><tspan fill="#3FB950" font-weight="700">[PASS]</tspan><tspan fill="#E6EDF3"> 5. saturation-guard: </tspan><tspan fill="#8B949E">Blocked under-parallelized turn (13 direct calls, 0 Agent dispatches)</tspan></text>
+    <text x="26" y="274"><tspan fill="#3FB950" font-weight="700">[PASS]</tspan><tspan fill="#E6EDF3"> 6. judgment-seat-repair: </tspan><tspan fill="#8B949E">Rewrote restricted seat `reviewer` -&gt; updatedInput.model="opus"</tspan></text>
+    <text x="26" y="306"><tspan fill="#3FB950" font-weight="700">[PASS]</tspan><tspan fill="#E6EDF3"> 7. token-report: </tspan><tspan fill="#8B949E">P90 setup=22000 tok, opus share=75.44% (flagged &gt;40%)</tspan></text>
+    <text x="26" y="338"><tspan fill="#3FB950" font-weight="700">[PASS]</tspan><tspan fill="#E6EDF3"> 8. check-efficacy: </tspan><tspan fill="#8B949E">16 hooks wired, 0 orphans, 0 missing scripts, 11 streams consumed</tspan></text>
+    <text x="26" y="370"><tspan fill="#3FB950" font-weight="700">[PASS]</tspan><tspan fill="#E6EDF3"> 9. mutation-proof (3-arm CRLF): </tspan><tspan fill="#8B949E">CAUGHT mutation; restored SHA-256 == baseline</tspan></text>
+  </g>
+
+  <line x1="26" y1="398" x2="894" y2="398" stroke="#21262D" stroke-width="1"/>
+  <text x="26" y="430" fill="#3FB950" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700">Demo complete: 9/9 checks passed.</text>
+  <text x="894" y="430" text-anchor="end" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">Linux · macOS · Windows</text>
+</svg>

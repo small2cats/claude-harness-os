@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.*
+How to run.txt
+.DS_Store
+Thumbs.db
+*.log
+.harness-state/
+memory/.snapshots/
+_closeouts/

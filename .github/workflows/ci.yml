@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-matrix:
+    name: ${{ matrix.os }} / Node ${{ matrix.node }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node: [20, 22]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ matrix.node }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Verify sample-guard.mjs retains CRLF bytes
+        run: node --input-type=module -e 'import fs from "node:fs"; const b = fs.readFileSync("tools/mutation-proof/examples/sample-guard.mjs"); if (!b.includes(Buffer.from("\r\n"))) process.exit(1);'
+
+      - name: Run full test suite
+        run: npm test
+
+      - name: Run offline demo
+        run: npm run demo
+
+      - name: Run self-efficacy audit
+        run: node tools/check-efficacy.mjs
+
+      - name: Smoke test profile installer (minimal, solo, team)
+        run: node --input-type=module -e 'import assert from "node:assert/strict"; import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import { execFileSync } from "node:child_process"; import { initHarness } from "./bin/init.mjs"; const root = fs.mkdtempSync(path.join(os.tmpdir(), "harness-ci-")); try { for (const profile of ["minimal", "solo", "team"]) { const target = path.join(root, `proj-${profile}`); const res = initHarness({ target, profile }); assert.equal(res.efficacy_ok, true, `init efficacy failed for ${profile}`); assert.equal(fs.existsSync(path.join(target, "CLAUDE.md")), true); assert.equal(fs.existsSync(path.join(target, ".claude", "settings.json")), true); assert.equal(fs.existsSync(path.join(target, "harness.config.json")), true); assert.equal(fs.existsSync(path.join(target, ".claude", "output-styles", "readable.md")), true); const out = execFileSync(process.execPath, [path.join(target, "tools", "check-efficacy.mjs"), "--project-dir", target], { encoding: "utf8" }); assert.ok(out.includes("EFFICACY PASS"), `Unexpected efficacy output for ${profile}: ${out}`); } console.log("All 3 profile smoke installs passed."); } finally { fs.rmSync(root, { recursive: true, force: true }); }'

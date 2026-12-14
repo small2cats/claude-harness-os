@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "tiers": {
+    "judgment": "opus",
+    "execution": "sonnet",
+    "fast": "haiku",
+    "judgmentSeats": [
+      "reviewer",
+      "auditor",
+      "spec-writer",
+      "meta-rca",
+      "evolver"
+    ],
+    "restrictedModels": [
+      "opus-pro",
+      "ultra",
+      "claude-opus-pro"
+    ],
+    "restrictedEnvironments": [
+      "cli-restricted",
+      "fallback-only"
+    ]
+  },
+  "hooks": {
+    "bulkAdmission": {
+      "mode": "enforce",
+      "maxReadBytes": 20480
+    },
+    "bulkResult": {
+      "mode": "observe",
+      "warnBytes": 20480,
+      "severeBytes": 102400,
+      "skipSubagents": true
+    },
+    "contextPressure": {
+      "mode": "enforce",
+      "absoluteCeiling": 150000,
+      "pctThreshold": 0.65,
+      "contextWindow": 200000,
+      "throttleSeconds": 45
+    },
+    "saturation": {
+      "mode": "observe",
+      "minDirectCalls": 12,
+      "maxTrivialCalls": 2,
+      "minSpawnedForOverDelegation": 3,
+      "trivialRatio": 0.5,
+      "cooldownSeconds": 1200,
+      "orchestratorSeats": [
+        "orchestrator",
+        "lead",
+        "coordinator"
+      ]
+    },
+    "chatReadability": {
+      "mode": "observe",
+      "baseMaxWords": 220,
+      "perExtraAskWords": 40,
+      "maxSentenceWords": 25,
+      "maxHeadings": 2,
+      "allowedExternalKeyPattern": "^(?:TASK|TICKET|ISSUE|DOC)-\\d+$"
+    },
+    "midturnProse": {
+      "mode": "observe",
+      "maxFragments": 3,
+      "maxMidturnWords": 120
+    },
+    "destructiveGit": {
+      "mode": "enforce",
+      "protectedBranches": [
+        "main",
+        "master",
+        "release",
+        "production"
+      ]
+    },
+    "checkpoint": {
+      "mode": "enforce",
+      "maxMinutesSinceMemoryUpdate": 60,
+      "cooldownSeconds": 3600,
+      "staleHandoffHours": 4,
+      "memoryFile": "memory/session-handoff.md",
+      "memoryDir": "memory"
+    },
+    "snapshotMemory": {
+      "mode": "enforce",
+      "memoryDir": "memory",
+      "retentionDays": 14,
+      "maxSnapshots": 30,
+      "maxFileBytes": 262144,
+      "excludeLargeFiles": [
+        "audit-session-log.md",
+        "cross-cutting-index.md",
+        "pattern-library.md"
+      ]
+    },
+    "corpusCap": {
+      "mode": "enforce",
+      "bytesPerToken": 2.4,
+      "alwaysLoadedMaxTokens": 12000,
+      "onDemandMaxTokens": 25000,
+      "descriptionsMaxTokens": 6000
+    },
+    "ruleLoad": {
+      "mode": "enforce",
+      "rules": []
+    },
+    "dispatchDelivery": {
+      "mode": "observe"
+    },
+    "judgmentSeat": {
+      "mode": "enforce"
+    },
+    "campaignMode": {
+      "mode": "enforce",
+      "statePath": ".claude/campaign-state.json"
+    },
+    "runawayWatchdog": {
+      "mode": "observe",
+      "maxTurns": 120,
+      "maxHours": 6
+    },
+    "contentJournal": {
+      "mode": "enforce",
+      "journalDir": "memory/.content-journal",
+      "hotGlobs": [
+        "memory/**/*.md",
+        "memory/**/*.json",
+        "harness.config.json",
+        ".claude/settings.json"
+      ]
+    }
+  },
+  "graduation": {
+    "minHits": 10,
+    "hooks": {
+      "saturation": {
+        "log": "saturation-observe.jsonl",
+        "predicate_changed_at": "2026-01-01T00:00:00.000Z"
+      },
+      "bulk-admission": {
+        "log": "bulk-admission.jsonl",
+        "predicate_changed_at": "2026-01-01T00:00:00.000Z"
+      },
+      "bulk-result": {
+        "log": "bulk-result.jsonl",
+        "predicate_changed_at": "2026-01-01T00:00:00.000Z"
+      },
+      "runaway": {
+        "log": "runaway-observe.jsonl",
+        "predicate_changed_at": "2026-01-01T00:00:00.000Z"
+      }
+    }
+  },
+  "streams": [
+    {
+      "name": "bulk-admission",
+      "log": "bulk-admission.jsonl",
+      "producer": "hooks/bulk-admission-preflight.mjs",
+      "consumer": "tools/check-graduation.mjs"
+    },
+    {
+      "name": "bulk-result",
+      "log": "bulk-result.jsonl",
+      "producer": "hooks/bulk-result-guard.mjs",
+      "consumer": "tools/check-graduation.mjs"
+    },
+    {
+      "name": "saturation-observe",
+      "log": "saturation-observe.jsonl",
+      "producer": "hooks/saturation-guard.mjs",
+      "consumer": "tools/check-graduation.mjs"
+    },
+    {
+      "name": "runaway-observe",
+      "log": "runaway-observe.jsonl",
+      "producer": "hooks/runaway-watchdog.mjs",
+      "consumer": "tools/check-graduation.mjs"
+    },
+    {
+      "name": "chat-readability",
+      "log": "chat-readability.jsonl",
+      "producer": "hooks/chat-readability-guard.mjs",
+      "consumer": "tools/check-efficacy.mjs"
+    },
+    {
+      "name": "midturn-prose",
+      "log": "midturn-prose.jsonl",
+      "producer": "hooks/midturn-prose-guard.mjs",
+      "consumer": "tools/check-efficacy.mjs"
+    },
+    {
+      "name": "destructive-git-audit",
+      "log": "destructive-git-audit.jsonl",
+      "producer": "hooks/destructive-git-guard.mjs",
+      "consumer": "tools/check-efficacy.mjs"
+    },
+    {
+      "name": "dispatch-delivery",
+      "log": "dispatch-delivery.jsonl",
+      "producer": "hooks/dispatch-delivery-guard.mjs",
+      "consumer": "tools/check-efficacy.mjs"
+    },
+    {
+      "name": "tier-repairs",
+      "log": "tier-repairs.jsonl",
+      "producer": "hooks/judgment-seat-repair.mjs",
+      "consumer": "tools/token-report.mjs"
+    },
+    {
+      "name": "content-journal",
+      "log": "journal-*.jsonl",
+      "producer": "hooks/content-journal-hook.mjs",
+      "consumer": "tools/read-content-journal.mjs"
+    },
+    {
+      "name": "context-pressure-closeouts",
+      "log": "_closeouts/*-handoff-due.json",
+      "producer": "hooks/context-pressure-guard.mjs",
+      "consumer": "tools/check-efficacy.mjs"
+    }
+  ]
+}
