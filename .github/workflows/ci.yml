@@ -26,7 +26,8 @@ jobs:
           node-version: ${{ matrix.node }}
 
       - name: Verify sample-guard.mjs retains CRLF bytes
-        run: node --input-type=module -e 'import fs from "node:fs"; const b = fs.readFileSync("tools/mutation-proof/examples/sample-guard.mjs"); if (!b.includes(Buffer.from("\r\n"))) process.exit(1);'
+        run: |
+          node --input-type=module -e 'import fs from "node:fs"; const b = fs.readFileSync("tools/mutation-proof/examples/sample-guard.mjs"); if (!b.includes(Buffer.from("\r\n"))) process.exit(1);'
 
       - name: Run full test suite
         run: npm test
@@ -38,4 +39,5 @@ jobs:
         run: node tools/check-efficacy.mjs
 
       - name: Smoke test profile installer (minimal, solo, team)
-        run: node --input-type=module -e 'import assert from "node:assert/strict"; import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import { execFileSync } from "node:child_process"; import { initHarness } from "./bin/init.mjs"; const root = fs.mkdtempSync(path.join(os.tmpdir(), "harness-ci-")); try { for (const profile of ["minimal", "solo", "team"]) { const target = path.join(root, `proj-${profile}`); const res = initHarness({ target, profile }); assert.equal(res.efficacy_ok, true, `init efficacy failed for ${profile}`); assert.equal(fs.existsSync(path.join(target, "CLAUDE.md")), true); assert.equal(fs.existsSync(path.join(target, ".claude", "settings.json")), true); assert.equal(fs.existsSync(path.join(target, "harness.config.json")), true); assert.equal(fs.existsSync(path.join(target, ".claude", "output-styles", "readable.md")), true); const out = execFileSync(process.execPath, [path.join(target, "tools", "check-efficacy.mjs"), "--project-dir", target], { encoding: "utf8" }); assert.ok(out.includes("EFFICACY PASS"), `Unexpected efficacy output for ${profile}: ${out}`); } console.log("All 3 profile smoke installs passed."); } finally { fs.rmSync(root, { recursive: true, force: true }); }'
+        run: |
+          node --input-type=module -e 'import assert from "node:assert/strict"; import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import { execFileSync } from "node:child_process"; import { initHarness } from "./bin/init.mjs"; const root = fs.mkdtempSync(path.join(os.tmpdir(), "harness-ci-")); try { for (const profile of ["minimal", "solo", "team"]) { const target = path.join(root, `proj-${profile}`); const res = initHarness({ target, profile }); assert.equal(res.efficacy_ok, true, `init efficacy failed for ${profile}`); assert.equal(fs.existsSync(path.join(target, "CLAUDE.md")), true); assert.equal(fs.existsSync(path.join(target, ".claude", "settings.json")), true); assert.equal(fs.existsSync(path.join(target, "harness.config.json")), true); assert.equal(fs.existsSync(path.join(target, ".claude", "output-styles", "readable.md")), true); const out = execFileSync(process.execPath, [path.join(target, "tools", "check-efficacy.mjs"), "--project-dir", target], { encoding: "utf8" }); assert.ok(out.includes("EFFICACY PASS"), `Unexpected efficacy output for ${profile}: ${out}`); } console.log("All 3 profile smoke installs passed."); } finally { fs.rmSync(root, { recursive: true, force: true }); }'
